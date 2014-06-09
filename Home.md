@@ -8,10 +8,10 @@
 
 
 [Getting started with Telerik NativeScript (TNS) for IOS]
-https://github.com/NativeScript/docs/wiki/Getting-started-with-Telerik-NativeScript-(TNS)-for-IOS
+(https://github.com/NativeScript/docs/wiki/Getting-started-with-Telerik-NativeScript-(TNS)-for-IOS)
 
 
 [Advanced Telerik NativeScript Topics for IOS]
-https://github.com/NativeScript/docs/wiki/Advanced-Telerik-NativeScript-Topics-for-IOS
+(https://github.com/NativeScript/docs/wiki/Advanced-Telerik-NativeScript-Topics-for-IOS)
 
 
