@@ -1,5 +1,3 @@
-# Getting started with Telerik NativeScript (TNS) for IOS
-
 NativeScript uses the JavaScriptCore JavaScript engine. Since iOS 7 JavaScriptCore (JSC) comes with a built-in JavaScript-Objective-C bridge which makes it a perfect fit for NativeScript.
 
 Let's see what NativeScript application workflow and lifecycle are. Every NativeScript IOS app mimics a regular Objective-C application using Javascript as a programming language. In case you have previous experience with iOS and Objective-C development you should feel comfortable enough and make you first app in minute since the programming model and application lifecycle events are the same. Keep in mind, though, that NativeScript targets JavaScript developers as well, so we made some design choices that make NativeScript more JavaScript-friendly.
