@@ -13,18 +13,18 @@
 
 ### Overview
 
-Java and JavaScript share a lot of common syntax which makes using NativeScript very familiar to existing Android developers.
+Еxisting Android developers will quickly become familiar with NativeScript because Java and JavaScript share a lot of common syntax.
 
 ### How to instantiate a class
 
-This example shows how to create an instance of Button class using NativeScript.
+This example shows how to create an instance of the Button class with NativeScript.
 
 ```JavaScript
     var context = …
     var btn = new android.widget.Button(context);
 ```
 
-Here is the same code you would normally write in Java for Android.
+Here is how you would normally achieve this task with Java for Android.
 
 ```Java
     import android.content.Context;
@@ -34,7 +34,7 @@ Here is the same code you would normally write in Java for Android.
     Button btn = new Button(context);
 ```
 
-To make your code less cluttered, we would recommend to use aliases such as follows:
+To declutter your code, you can use aliases like this.
 
 ```JavaScript
     var Button = android.widget.Button;
@@ -43,7 +43,7 @@ To make your code less cluttered, we would recommend to use aliases such as foll
     var btn = new Button(context);
 ```
 
-The next example shows how to create an instance of Java nested class using NativeScript.
+The next example shows how to create an instance of a Java nested class with NativeScript.
 
 ```JavaScript
     var context = …;
@@ -52,7 +52,7 @@ The next example shows how to create an instance of Java nested class using Nati
     var observer = loader.ForceLoadContentObserver();
 ```
 
-Here is the same code if you write in Java for Android.
+Here is how you would normally achieve this task with Java for Android.
 
 ```Java
     import android.content.Loader;
@@ -66,7 +66,7 @@ Here is the same code if you write in Java for Android.
 
 ### How to inherit from class
 
-This example shows how to inherit from Java class and create an instance of the derived class.
+This example shows how to inherit from a Java class and create an instance of the derived class.
 
 ```Java
     import android.widget.Button;
@@ -80,7 +80,7 @@ This example shows how to inherit from Java class and create an instance of the 
     MyButton btn = new MyButton(context);
 ```
 
-Here is how you create a derived class using NativeScript.
+Here is how you can create a derived class with NativeScript.
 
 ```JavaScript
     var MyButton = new android.widget.Button.extends({
@@ -92,7 +92,7 @@ Here is how you create a derived class using NativeScript.
     var btn = new MyButton(context);
 ```
 
-The `extends` function accepts a single parameter which is called implementation object. An implementation object can be used to extend a single class only. To overwrite a method of the base class you create a property of type function with the same name as the name of overwritten method.
+The `extends` function accepts a single parameter which is called an implementation object. The implementation object can be used to extend a single class only. To overwrite a method of the base class, you need to create a property of type function with the same name as the name of the overwritten method.
 
 The next sample shows how to overwrite an overloaded method in Java.
 
@@ -113,7 +113,7 @@ The next sample shows how to overwrite an overloaded method in Java.
     MyButton btn = new MyButton(context);
 ```
 
-Here is the code to overwrite an overloaded method using NativeScript.
+Here is the code to overwrite an overloaded method with NativeScript.
 
 ```JavaScript
     var MyButton = new android.widget.Button.extends({
@@ -130,9 +130,9 @@ Here is the code to overwrite an overloaded method using NativeScript.
     var btn = new MyButton(context);
 ```
 
-All overloaded Java methods are mapped to a single method in JavaScript. The developer is responsible for the correct method resolution. The standard JavaScript practice is to define the function with an empty signature as shown above `awakenScrollBars: function() {` and to use `arguments` keyword in order to access the arguments.
+All overloaded Java methods are mapped to a single method in JavaScript. The developer is responsible for the correct method resolution. The standard JavaScript practice is to define the function with an empty signature as shown above `awakenScrollBars: function() {` and to use the `arguments` keyword to access the arguments.
 
-NativeScript supports overwriting Java constructors as well. All Java constructors are mapped to `init` method in JavaScript. In order to distinguish whether your `init` handler is called from Java constructor or Java method NativeScript puts additional boolean argument at the end. If its value is `true` then `init` method is called from Java constructor, otherwise it is `false`.
+NativeScript also lets you overwrite Java constructors. All Java constructors are mapped to the `init` method in JavaScript. To distinguish whether your `init` handler is called from a Java constructor or a Java method, NativeScript puts an additional boolean argument at the end. If its value is `true`, the `init` method is called from a Java constructor.
 
 ```JavaScript
     var MyDatePicker = android.widget.DatePicker.extends({
@@ -147,7 +147,7 @@ NativeScript supports overwriting Java constructors as well. All Java constructo
     });
 ```
 
-To call a method of the base class you can use `this.super` property of the implementation object. Here is an example.
+To call a method of the base class, you can use the `this.super` property of the implementation object. 
 
 ```JavaScript
     var MyButton = new android.widget.Button.extends({
@@ -159,14 +159,14 @@ To call a method of the base class you can use `this.super` property of the impl
     var btn = new MyButton(context);
 ```
 
-In the sample above `this.super.setEnabled(enabled);` is equivalent to `super.setEnabled(enabled);` in Java.
+In the sample above, `this.super.setEnabled(enabled);` is equivalent to `super.setEnabled(enabled);` in Java.
 
-You can add arbitrary properties to the implementation object and use them from overwritten method or other call sites.
+You can add arbitrary properties to the implementation object and use them from an overwritten method or other call sites.
 
 
 ### How to implement an interface
 
-This example shows how you provide anonymous implementation for Java interface.
+This example shows how to provide anonymous implementation for the Java interface.
 
 ```Java
     button.setOnClickListener(new View.OnClickListener() {
@@ -176,7 +176,7 @@ This example shows how you provide anonymous implementation for Java interface.
     });
 ```
 
-Here is the same code you use in NativeScript.
+Here is the code to provide anonymous implementation with NativeScript.
 
 ```JavaScript
     button.setOnClickListener(new android.view.View.OnClickListener({
@@ -186,7 +186,7 @@ Here is the same code you use in NativeScript.
     }));
 ```
 
-Again, you can make an alias for `android.view.View.OnClickListener` to make your code less cluttered.
+To declutter your code, you can make an alias for `android.view.View.OnClickListener`.
 
 ```JavaScript
     var OnClickListener = android.view.View.OnClickListener;
@@ -194,7 +194,7 @@ Again, you can make an alias for `android.view.View.OnClickListener` to make you
 
 ### How to call Java variadic methods
 
-This examples shows how to define variadic method in Java.
+This examples shows how to define a variadic method in Java.
 
 ```Java
     public class SomeClass {
@@ -204,7 +204,7 @@ This examples shows how to define variadic method in Java.
     }
 ```
 
-During the build process Java compiler will modify `concatInts` signature as follows.
+During the build process, the Java compiler modifies the `concatInts` signature as follows.
 
 ```Java
     public String concatInts(int[] args) {
@@ -212,7 +212,7 @@ During the build process Java compiler will modify `concatInts` signature as fol
     }
 ```
 
-Here is the example how to call Java variadic method using NativeScript.
+Here is the code to call a Java variadic method with NativeScript.
 
 ```JavaScript
     var someClass = new SomeClass();
@@ -221,7 +221,7 @@ Here is the example how to call Java variadic method using NativeScript.
 
 ### How to structure your app
 
-NativeScript implements CommonJS module specification using `require` and `exports`.
+NativeScript implements the CommonJS module specification using `require` and `exports`.
 
 ```JavaScript
     // content of my_modules/math.js
@@ -237,17 +237,17 @@ NativeScript implements CommonJS module specification using `require` and `expor
 
 Here is a high-level overview of the module resolution algorithm.
 
-1. Checks for app/_modulePath_ and loads it if exists
-2. Checks for app/_modulePath_/index.js and loads it if exists
-3. Checks for tns_modules/_modulePath_ and loads it if exists
-4. Checks for tns_modules/_modulePath_/index.js and loads it if exists
-5. Otherwise it fails
+1. Checks for app/_modulePath_ and loads it if exists.
+2. Checks for app/_modulePath_/index.js and loads it if exists.
+3. Checks for tns_modules/_modulePath_ and loads it if exists.
+4. Checks for tns_modules/_modulePath_/index.js and loads it if exists.
+5. Otherwise, it fails.
 
-NativeScript supports circular references as well. However, we recommend avoiding them.
+NativeScript also supports circular references. However, we recommend avoiding them.
 
 ### Property enhanced syntax
 
-NativeScript provides enhanced syntax support for working with getter/setter Java properties.
+NativeScript provides enhanced syntax for working with the getter/setter Java properties.
 
 ```Java
     Object o = …;
@@ -256,7 +256,7 @@ NativeScript provides enhanced syntax support for working with getter/setter Jav
     String name = c.getName();
 ```
 
-In the following example you can omit `get` part from `getName` method and treat it like a regular JavaScript property.
+In the following example, you can omit `get` from `getName` and treat it like a regular JavaScript property.
 
 ```JavaScript
     var o = …;
@@ -268,7 +268,7 @@ In the following example you can omit `get` part from `getName` method and treat
 
 ### Exception handling
 
-NativeScript provides transparent support for Java/JavaScript exception handling. When a Java exception is thrown it is converted to a  regular JavaScript `Error` object. The original Java exception object is accessible from `nativeException` property.
+NativeScript provides transparent support for Java/JavaScript exception handling. When a Java exception is thrown, it is converted to a  regular JavaScript `Error` object. The original Java exception object is accessible from the `nativeException` property.
 
 ```JavaScript
     try {
@@ -280,7 +280,7 @@ NativeScript provides transparent support for Java/JavaScript exception handling
     }
 ```
 
-JavaScript exception can be propagated back to the native Java side. In this case they will be propagated as unchecked exception of `com.tns.NativeScriptException` type.
+A JavaScript exception can be propagated back to the native Java side. In this case, they will be propagated as an unchecked exception of the `com.tns.NativeScriptException` type.
 
 ```JavaScript
     var MyButton = new android.widget.Button.extends({
@@ -292,7 +292,8 @@ JavaScript exception can be propagated back to the native Java side. In this cas
 
 ### Numeric type conversions
 
-Java to JavaScript numeric conversions:
+The following Java to JavaScript numeric conversions apply.
+
 * byte → number
 * short → number
 * int → number
@@ -306,10 +307,11 @@ Java to JavaScript numeric conversions:
 * float → number
 * double → number
 
-JavaScript to Java numeric conversions:
+The following JavaScript to Java numeric conversions apply.
+
 * The default integer numeric conversion is number → int
 * The default float numeric conversion is number → double
-* Otherwise the developer has to specify the actual Java type via cast-like global functions:
+* Otherwise, the developer has to specify the actual Java type via cast-like global functions:
   * byte(number) → byte
   * short(number) → short
   * float(number) → float
@@ -359,7 +361,7 @@ You can resolve an overload method by explicitly stating the type of the argumen
     }
 ```
 
-The following sample shows how to call each method;
+The following sample shows how to call each method.
 
 ```JavaScript
     var fmt = new com.example.Formatter();
@@ -376,8 +378,8 @@ The following sample shows how to call each method;
 ```
 
 ### Known issues
-* Currently NativeScript supports Android API 17 and Android Support Library r13 only (no 3rd party libraries)
+* NativeScript supports Android API 17 and Android Support Library r13 only (no third-party libraries).
 
 ### Troubleshooting
 
-You can enable verbose logging with `enableVerboseLogging()` global function and disable it with `disableVerboseLogging()`.
+You can enable verbose logging with the `enableVerboseLogging()` global function and disable it with `disableVerboseLogging()`.
