@@ -5,6 +5,7 @@
 ### Writing Apps
 * [[NativeScript Android Application Initialization with JavaScript]]
 * [[NativeScript Android Application Initialization with TypeScript]]
+* [[NativeScript Modules (NSM)]]
 
 ### Advanced topcis
 * [[Advanced NativeScript Topics for iOS]]
