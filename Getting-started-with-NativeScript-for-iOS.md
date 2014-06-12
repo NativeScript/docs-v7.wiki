@@ -47,13 +47,13 @@ Here we are inhereting the `UIResponder` class using the `extends` method, and i
 
 > **IMPORTANT:** The class must be named `TNSAppDelegate` in order to be recognized as application entry point by NativeScript.
 
-Now that you've seen the big picture lets see everything we just did in detail.
+Now that you've seen the big picture let's see everything we just did in detail.
 
 ## Using the Objective-C API
 
 The Objective-C language builds up on C and adds object-oriented features. These include classes and protocols which can have **properties, instance and static methods**.
 
-Lets look again at a simple code sample:
+Let's look again at a simple code sample:
 ```objective-c
 @interface InterfaceDeclaration : NSObject <ProtocolDeclaration>
 @property int property;
@@ -91,7 +91,7 @@ Objective-C uses **message (selector) passing** to object instances. In this cas
 
 
 ## Inheriting Objective-C classes
-We saw how we can use the framework classes. Now lets see how you can **define your own class**.
+We saw how we can use the framework classes. Now let's see how you can **define your own class**.
 
 When we want to inherit a Objective-C class we call it's `extends` function. The `extends` function returns a Javascript constructor function that will return an instance of our inheritor object when called. The basic syntax for doing this is:
 ```javascript
@@ -104,7 +104,7 @@ var <Instance> = new <Constructor>();
 
 
 ### Simple inheritance
-Lets see a simple example, where we just override the `description` method of `NSObject` and return the `super` call result. In Objective-C you would do:
+Let's see a simple example, where we just override the `description` method of `NSObject` and return the `super` call result. In Objective-C you would do:
 ```objective-c
 @implementation JSObject : NSObject
 - (NSString *)description {
@@ -161,7 +161,7 @@ id instance = [[NSClassFromString("JSObject") alloc] init];
 [instance selectorWithX:7 andY:8];
 ```
 
-Lets see how the [type-encoding](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html) of the signature is built. The first argument is the return type. The second one is allways `@` (`id`), the third one is allways `:` (`SEL`) and following are the parameter types. Note that in the `exposedMethods` object we are using the selector name and in the methods object we are using the JavaScript name.
+Let's see how the [type-encoding](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html) of the signature is built. The first argument is the return type. The second one is allways `@` (`id`), the third one is allways `:` (`SEL`) and following are the parameter types. Note that in the `exposedMethods` object we are using the selector name and in the methods object we are using the JavaScript name.
 
 ### Overriding properties
 
@@ -193,7 +193,7 @@ The syntax for implementing protocols is quite similar - you call the `implement
 
 You can implement only some methods of the protocol. If a not implemented method is called an exception will be raised at runtime. You can implement only some or none of the optional methods.
 
-Lets see code sample for both scenarios.
+Let's see code sample for both scenarios.
 
 ### Calling `implements` directly on the protocol
 ```javascript
@@ -269,7 +269,7 @@ Additionally you have the `global`, `module` and `exports` variables.
 
 The C language is fairly simple. In general you have **functions, structs/unions, enumerations and constants**. Pointers and function pointers have a separate section and will be explained later. We will remind you how to use them in C and how the same code translates to NativeScript:
 
-Lets say that this is our API header in the `Foundation` framework:
+Let's say that this is our API header in the `Foundation` framework:
 ```c
 // Function
 int functionDeclaration(int param1, int param2);
