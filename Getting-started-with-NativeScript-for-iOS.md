@@ -1,14 +1,14 @@
-NativeScript uses the JavaScriptCore JavaScript engine. Since iOS 7 JavaScriptCore (JSC) comes with a built-in JavaScript-Objective-C bridge which makes it a perfect fit for NativeScript.
+NativeScript uses the JavaScriptCore (JSC) JavaScript engine. Since iOS 7, the JSC comes with a built-in JavaScript-Objective-C bridge, which makes it a perfect fit for NativeScript.
 
-Let's see what NativeScript application workflow and lifecycle are. Every NativeScript IOS app mimics a regular Objective-C application using Javascript as a programming language. In case you have previous experience with iOS and Objective-C development you should feel comfortable enough and make you first app in minute since the programming model and application lifecycle events are the same. Keep in mind, though, that NativeScript targets JavaScript developers as well, so we made some design choices that make NativeScript more JavaScript-friendly.
+Let's see what NativeScript application workflow and lifecycle are. Every NativeScript iOS app mimics a regular Objective-C application using JavaScript as a programming language. If you have experience with iOS and Objective-C development, you should feel comfortable and build your first app in minutes since the programming model and application lifecycle events are the same. Keep in mind, though, that NativeScript targets JavaScript developers as well, so we made some design choices that make NativeScript more "JavaScript-friendly".
 
-During the startup process NativeScript will initialize JSC and execute `bootstrap.js` file which serves as an entry point for your JavaScript code.
+During the startup process, NativeScript will initialize the JSC and execute a `bootstrap.js` file, which serves as an entry point for your JavaScript code.
 
-Once JSC passes the control flow to your JavaScript things become much more interesting. After all, you would want to do all the fancy things in JavaScript that you can do in Objective-C. Let's start with the examples. We will now show how Objective-C code is translated to its NativeScript counterpart.
+Once the JSC passes the control flow to your JavaScript, things become much more interesting. After all, you would want to do all the fancy things in JavaScript that you can do in Objective-C. Let's start with the examples. We will now show how Objective-C code is translated to its NativeScript counterpart.
 
-## Your first Hello World App
+## Your First Hello World App
 
-This code sample may look a little strange at first, but it contains most of the syntax you will have to use and will give you a high-level of understanding what NativeScript looks like. We will explain every specific of the syntax in detail in short, so don't worry about it now.
+This code sample may look a little strange at first, but it contains most of the syntax you will have to use and will give you a high-level understanding of what NativeScript looks like. We will explain every specific of the syntax in detail in short, so don't worry about it now.
 
 If you are familiar with iOS programming, you will know that xCode generates something like the following for a blank application:
 ```objective-c
@@ -26,7 +26,7 @@ If you are familiar with iOS programming, you will know that xCode generates som
 @end
 ```
 
-And here is the equivalent written in NativeScript:
+Here is the equivalent application in NativeScript:
 ```javascript
 UIKit.UIResponder.extends({}, {
     name: "TNSAppDelegate"
@@ -43,11 +43,11 @@ UIKit.UIResponder.extends({}, {
 });
 ```
 
-Here we are inhereting the `UIResponder` class using the `extends` method, and implementing the `UIApplicationDelegate` protocol using the `implements` method. The `applicationDidFinishLaunchingWithOptions` callback will be called when the app has successfully finished launching. In this case we are just creating a blank red window.
+In this example (above), we are creating a blank, red window. This is accomplished by inheriting the `UIResponder` class using the `extends` method and implementing the `UIApplicationDelegate` protocol using the `implements` method. The `applicationDidFinishLaunchingWithOptions` callback is called when the application has successfully finished launching.
 
 > **IMPORTANT:** The class must be named `TNSAppDelegate` in order to be recognized as application entry point by NativeScript.
 
-Now that you've seen the big picture let's see everything we just did in detail.
+Now that you've seen the big picture, let's see everything we just did in detail.
 
 ## Using the Objective-C API
 
