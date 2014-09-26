@@ -7,7 +7,7 @@
 * [[NativeScript Android Application Initialization with TypeScript]]
 * [[NativeScript Modules (NSM)]]
 
-### Advanced topcis
+### Advanced topics
 * [[Advanced NativeScript Topics for iOS]]
 
 
