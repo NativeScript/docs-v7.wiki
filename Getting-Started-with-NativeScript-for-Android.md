@@ -377,9 +377,6 @@ The following sample shows how to call each method.
     fmt.print("A");
 ```
 
-### Known issues
-* NativeScript supports Android API 17 and Android Support Library r13 only (no third-party libraries).
-
 ### Troubleshooting
 
 You can enable verbose logging with the `enableVerboseLogging()` global function and disable it with `disableVerboseLogging()`.
